@@ -23,9 +23,11 @@ There are three ways to install Orchard. Choose whichever suits your setup:
 
 - **A host machine** — One you control, that is able to reach the services you
   manage (Bitcoin, Lightning, Cashu Mint).
-- **For the standard install** — [Node.js](https://nodejs.org) **v22**, which
-  includes npm.
-- **For the Docker install** — Docker with the Compose plugin.
+- **For the standard install** — [Node.js](https://nodejs.org) **22, 24, or 26**,
+  which includes npm. Each major has a minimum version: `22.24.0`, `24.24.0`, or
+  `26.15.0`. The Docker image runs Node 24.
+- **For the Docker install** — Docker with the Compose plugin, version **2.4.0** or
+  later.
 
 <Aside type="note" title="Choosing a host machine">
   Orchard can run on a home server or a cloud-hosted machine.

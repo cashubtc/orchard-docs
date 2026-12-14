@@ -29,14 +29,14 @@ already configured.
   [Bitcoin](/new-mint/bitcoin-node/), [Lightning](/new-mint/lightning-node/), and the
   [Cashu mint](/new-mint/mint/), with the mint's management gRPC enabled (the mint step's
   config does this).
-- **Node.js 22**, which Orchard requires.
+- **Node.js 22, 24, or 26**, at or above that line's minimum (see below).
 - **The Orchard setup key** you wrote down in the [System step](/new-mint/system/#general-guide-tips).
 
 ## Preparations
 
 ### Check Node + NPM
 
-* With user `admin`, check that Node.js 22 is installed
+* With user `admin`, check which Node.js version is installed
 
 ```bash
 node -v
@@ -45,10 +45,18 @@ node -v
 **Example** of expected output:
 
 ```
-v22.14.0
+v24.24.0
 ```
 
-If the version is below 22 or Node is missing, install it with MiniBolt's
+Orchard supports Node.js 22, 24, and 26, each from a minimum version:
+
+| Major | Minimum |
+| --- | --- |
+| 22 | `22.24.0` |
+| 24 | `24.24.0` |
+| 26 | `26.15.0` |
+
+If your version is below the minimum for its major, or Node is missing, install it with MiniBolt's
 [Node + NPM guide](https://minibolt.minibolt.info/bonus/system/nodejs-npm), then come
 back here.
 
@@ -86,8 +94,10 @@ lets Orchard back the mint up.
   you downloaded from Orchard from the command line as the database owner instead:
 
   ```bash
-  sudo -u postgres psql cdk_mintd < backup.sql
+  sudo -u postgres pg_restore --clean --if-exists --single-transaction --dbname=cdk_mintd < backup.backup
   ```
+
+  Replace `backup.backup` with the name of the file you downloaded.
 </Aside>
 
 ## Installation

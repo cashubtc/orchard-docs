@@ -122,10 +122,10 @@ You can view the words again in [Settings › User](/orchard/settings/#ecash-wal
 To restore the ecash elsewhere, a wallet needs the words and the URLs of the mints that
 hold it. The backup panel has a button to copy every mint URL in your wallet.
 
-<Aside type="caution" title="Keep Orchard's crypto key">
-  Orchard stores each wallet's words encrypted with its
-  [crypto key](/install/configuration/#optional). If Orchard's database is restored
-  without the same key, the wallets cannot be opened. Back up the key with the database.
+<Aside type="caution" title="Your words protect against a lost or changed key">
+  Orchard encrypts each wallet's words with its
+  [crypto key](/install/configuration/#optional). If that key is lost or changed, Orchard
+  can no longer open the wallet, and your saved words are how you recover the ecash.
 </Aside>
 
 ## Activity

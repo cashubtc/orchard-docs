@@ -91,10 +91,13 @@ lets Orchard back the mint up.
   recreates the mint's tables, which a `SELECT`-only role is not allowed to do, so the
   Restore button will fail. That is the safer default so Orchard can never write to or
   wipe your mint database. On the rare occasion you need to restore, load the backup file
-  you downloaded from Orchard from the command line as the database owner instead:
+  you [downloaded from Orchard](/orchard/mint/#database) from the command line as the database owner instead.
+  Stop the mint first so nothing writes to the database mid-restore:
 
   ```bash
+  sudo systemctl stop cdk-mintd
   sudo -u postgres pg_restore --clean --if-exists --single-transaction --dbname=cdk_mintd < backup.backup
+  sudo systemctl start cdk-mintd
   ```
 
   Replace `backup.backup` with the name of the file you downloaded.

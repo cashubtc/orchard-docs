@@ -67,10 +67,13 @@ if you need it: set `allow_mint_quote_payment_override = true` under
 `[mint_management_rpc]`, then [apply the config](/new-mint/mint/#change-the-configuration).
 </Aside>
 
-Back up and restore the mint database straight from the dashboard.
+Back up and restore the mint database straight from the dashboard. Only the admin can
+create or restore a backup.
 
-- **Create Backup** downloads a copy of the database.
-- **Restore Backup** restores the database from a saved backup.
+- **Create Backup** downloads a copy of the database. A SQLite mint downloads a `.db`
+  file. A Postgres mint downloads a `.backup` file, a `pg_dump` custom-format archive.
+- **Restore Backup** restores the database from a saved backup. On Postgres, Orchard
+  accepts only `.backup` archives and refuses any other file.
 
 <Aside type="note" title="Backing up the database">
 The mint database should always be backed up before updating the mint.
@@ -81,6 +84,10 @@ This ensures you can restore the mint in case of a problem.
 The mint must be shut down before you restore. Follow the on-screen steps closely to ensure
 a successful restore.
 </Aside>
+
+If you set up your mint with the [New Mint guide](/new-mint/), Orchard has read-only access
+to the mint database, so **Restore Backup** won't work. Restore
+[from the command line](/new-mint/orchard/#create-the-orchard-database-role) instead.
 
 ### The recovery model
 

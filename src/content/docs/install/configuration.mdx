@@ -75,7 +75,7 @@ CRYPTO_KEY=                 # encryption key for app settings
 | --- | --- | --- |
 | `TOR_PROXY_SERVER` | SOCKS proxy for outbound connections, e.g. `socks://127.0.0.1:9050`. | unset |
 | `SERVER_COMPRESSION` | Enable HTTP response compression. Set to `true` only if nothing upstream (a reverse proxy or CDN) already compresses responses. | `false` |
-| `CRYPTO_KEY` | Key that encrypts stored settings. Auto-generated and saved if unset; set it to control the value yourself. | auto |
+| `CRYPTO_KEY` | Encrypts stored settings and wallet seeds. Auto-generated to `<DATABASE_DIR>/crypto.key` if unset. Back it up with your database. | auto |
 
 ## Services
 
@@ -101,7 +101,7 @@ BITCOIN_RPC_PASSWORD=<password> # RPC password
 
 | Variable | Description | Typical |
 | --- | --- | --- |
-| `BITCOIN_TYPE` | Node implementation. Valid: `core` (Knots is compatible). | `core` |
+| `BITCOIN_TYPE` | Node implementation. Valid: `core`. | `core` |
 | `BITCOIN_RPC_HOST` | RPC host. | `localhost` |
 | `BITCOIN_RPC_PORT` | RPC port. | `8332` |
 | `BITCOIN_RPC_USER` | RPC username. | — |
@@ -302,3 +302,17 @@ MINT_METRICS_API=http://localhost:9000  # base url for mint metrics endpoint
 | `MINT_RPC_CA` | Path to the RPC CA certificate. | — |
 | `MINT_METRICS_API` | Base URL of the mint's metrics endpoint. cdk only. | `http://localhost:9000` |
 
+## Running in Docker
+
+Inside the container, `localhost` and `127.0.0.1` refer to the container itself, not
+your host machine. To reach a service running on the host, use `host.docker.internal`:
+
+```ini
+BITCOIN_RPC_HOST=host.docker.internal
+LIGHTNING_RPC_HOST=host.docker.internal
+MINT_API=http://host.docker.internal:8085
+MINT_RPC_HOST=host.docker.internal
+```
+
+On Linux, each service must also accept connections from Docker, not only from
+`127.0.0.1`. Check your service's own settings if Orchard can't connect.

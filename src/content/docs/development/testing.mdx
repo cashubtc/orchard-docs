@@ -63,22 +63,26 @@ CI runs `format:check` and `lint`, so run them before pushing.
 
 CI is a GitHub Actions workflow at `.github/workflows/ci.yml`. It runs on every
 push and pull request to `master`, and can also be triggered manually. There is
-one job, `quality-check`, on `ubuntu-latest`, which runs these steps in order:
+one job, `quality-check`, on `ubuntu-latest`. It runs once for each supported Node
+major (22, 24, and 26, each on its latest release), and each run does these steps in order:
 
 <Steps>
 
-1. Install dependencies with `npm ci`.
+1. Install dependencies with `npm ci --engine-strict`, which fails below the
+   minimum Node version in `package.json`.
 2. Install Chrome (for the client tests).
 3. `npm run format:check`
 4. `npm run lint`
-5. `npm run generate:types`
-6. `npm run test`
-7. `npm run build`
-8. Upload the built `dist` as an artifact.
+5. `npm run typecheck:spec`
+6. `npm run generate:types`
+7. `npm run test`
+8. `npm run build`
+9. Check that the built server module loads.
+10. Upload the built `dist` as an artifact (from the Node 24 run only).
 
 </Steps>
 
-The Node version comes from `.nvmrc`. Running `format:check`, `lint`, and `test`
+Locally, use the Node version in `.nvmrc` (24). Running `format:check`, `lint`, and `test`
 locally before you push mirrors what CI checks.
 
 <Aside type="caution" title="End-to-end tests are not in CI">

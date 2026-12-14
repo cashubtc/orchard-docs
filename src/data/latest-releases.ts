@@ -19,9 +19,9 @@ async function fetchLatestTag(repo: string, fallback: string): Promise<string> {
 
 const stripV = (tag: string) => tag.replace(/^v/, '');
 
-/** Orchard's latest release tag, e.g. `v1.9.0`. */
-export const latestTag = await fetchLatestTag('cashubtc/orchard', 'v1.9.0');
-/** Same tag without the leading `v`, e.g. `1.9.0` — for `VERSION=` pinning. */
+/** Orchard's latest release tag, e.g. `v1.13.0`. */
+export const latestTag = await fetchLatestTag('cashubtc/orchard', 'v1.13.0');
+/** Same tag without the leading `v`, e.g. `1.13.0` — for `VERSION=` pinning. */
 export const latestVersion = stripV(latestTag);
 
 /** cdk-mintd's latest release tag, e.g. `v0.18.1`. */

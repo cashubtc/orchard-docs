@@ -1,16 +1,135 @@
 ---
 title: Ecash
-description: Track the ecash your mint issues and redeems from Orchard. A dedicated Ecash view is on the way; today the Mint view's Nutalytics and Keysets already chart the ecash in circulation.
+description: "Use the ecash wallet built into Orchard: hold ecash from your mint and others, send and receive it as tokens, over Lightning, or on-chain, issue ecash as the admin, and back up your recovery words."
 ---
 
 import { Aside, CardGrid, LinkCard } from '@astrojs/starlight/components';
 
-A dedicated Ecash view is on the way. Until then, the [Mint view](/orchard/mint/#keysets) already charts the ecash in circulation in its Nutalytics and Keysets tabs.
+Every Orchard account has its own ecash wallet. Use it with ecash from your
+own mint and from other mints. As the admin, you can issue ecash from
+your mint without a payment.
 
 <figure class="screenshot">
 
-![Orchard's Ecash view, with a left sidebar linking the Bitcoin, Lightning, Mint, and Ecash sections (Ecash selected), and a centered banknote icon above the message "Ecash Dashboard Coming Soon!".](../../../assets/your-orchard-ecash.png)
+![Orchard's Ecash wallet page. The Balance card shows 954,641 sats across 3 mints, with a Back up wallet prompt. The Mints list shows Applewood Mint, the Orchard mint, online with its balance and a Fully backed strip at 6x coverage, assets against unspent ecash, then Lantern Mint and Copperleaf Cash, each online. The Actions card offers Issue ecash (marked Admin), Send, and Receive. The Activity list shows received, sent, and paid entries grouped by day, one sent token marked Unclaimed.](../../../assets/your-orchard-ecash.png)
 
-<figcaption>Admin ecash wallet coming soon.</figcaption>
+<figcaption>Your own server hosted ecash wallet across every mint you trust.</figcaption>
 
 </figure>
+
+## Your wallet
+
+The wallet belongs to the signed-in account. Each crew member has their own wallet, their
+own balance, and their own recovery words. Orchard creates the wallet the first time you
+open it, and adds your Orchard mint to it.
+
+The page has four parts:
+
+- **Balance** — what you hold in each unit.
+- **Actions** — Issue, Send, and Receive.
+- **Mints** — the mints your wallet holds ecash from.
+- **Activity** — your latest operations.
+
+## Mints
+
+Each mint card shows the mint's name, its address, your balance there for each unit, and
+a live status: **Online** with the response time, **Unreachable**, or **Checking**. Open a
+mint's options to copy its URL, show it as a QR code, refresh it, or read its full info.
+
+Your Orchard mint also shows its solvency status.
+
+### Add a mint
+
+Select **Add mint** and paste the mint's URL. Orchard checks the mint and shows its info
+before you add it.
+
+<Aside type="caution" title="Only add mints you trust">
+  Ecash is a claim on the mint that issued it. A mint you don't trust can refuse to
+  redeem the ecash it issued.
+</Aside>
+
+- A `.onion` mint needs [`TOR_PROXY_SERVER`](/install/configuration/#optional) set.
+- A mint that requires sign-in (NUT-21 or NUT-22) can't be used by the wallet yet.
+
+### Remove a mint
+
+Open the mint's options and select **Remove mint**. You can only remove a mint that holds
+none of your ecash; spend or move it first. Your Orchard mint stays in every wallet.
+
+## Send and receive
+
+Select **Send** or **Receive**, then pick a method, or paste or scan a request and let
+Orchard detect it. A method appears only when one of your mints supports it.
+
+| Method | Send | Receive |
+| --- | --- | --- |
+| Ecash token | Yes | Yes |
+| Lightning invoice (BOLT 11) | Yes | Yes |
+| Lightning offer (BOLT 12) | Yes | Yes |
+| Bitcoin address | Yes | Yes |
+| Lightning address | Not yet | Not yet |
+| LNURL | Not yet | Not yet |
+| BIP 353 name | Not yet | Not yet |
+| Cashu payment request | Not yet | Not yet |
+
+A token you send stays **Unclaimed** in your activity until someone redeems it. Open it
+from there to **Reclaim** the ecash if it goes unused.
+
+<Aside type="note" title="Tokens need a public URL">
+  A token tells the recipient's wallet where to redeem it, so the mint must have a
+  public URL. If your Orchard mint has none, add one in
+  [Mint info](/orchard/mint/#info).
+</Aside>
+
+## Issue ecash
+
+The admin can issue ecash straight from the Orchard mint, with no payment. Select
+**Issue**, pick the unit, enter an amount, and add an optional memo. Before you confirm,
+the form shows how the issue changes your mint's backing.
+
+Behind the scenes, Orchard creates a Lightning mint quote, marks it paid through your
+mint's RPC, and mints the ecash into your wallet. Each issue is recorded in the
+[Change Log](/orchard/changelog/).
+
+<Aside type="caution" title="Issued ecash is unbacked">
+  No payment comes in, so every issue adds to your mint's liabilities without adding
+  assets. Watch your coverage on the [balance sheet](/orchard/mint/#dashboard).
+</Aside>
+
+<Aside type="note" title="cdk mints need the quote override">
+  Issuing marks a mint quote paid, which is off by default on cdk mints. Turn it on
+  with `allow_mint_quote_payment_override`; see
+  [Changing a mint quote's state](/orchard/mint/#database). Issuing also needs your mint
+  to have Lightning minting enabled.
+</Aside>
+
+## Scan QR codes
+
+Wherever the wallet takes a token, invoice, offer, or address, you can scan it with your
+device's camera instead of pasting it. The scanner reads animated QR codes too.
+
+## Back up your wallet
+
+Your wallet is restored from 12 recovery words. Once you hold ecash, a **Back up wallet**
+prompt appears on your balance until you confirm you've saved them.
+
+You can view the words again in [Settings › User](/orchard/settings/#ecash-wallet).
+
+<Aside type="danger" title="Anyone with these words can spend your ecash">
+  Keep the words offline. Store them like you would a Bitcoin wallet seed.
+</Aside>
+
+To restore the ecash elsewhere, a wallet needs the words and the URLs of the mints that
+hold it. The backup panel has a button to copy every mint URL in your wallet.
+
+<Aside type="caution" title="Your words protect against a lost or changed key">
+  Orchard encrypts each wallet's words with its
+  [crypto key](/install/configuration/#optional). If that key is lost or changed, Orchard
+  can no longer open the wallet, and your saved words are how you recover the ecash.
+</Aside>
+
+## Activity
+
+The activity list shows your latest operations: issued, received, sent, reclaimed, and
+paid, with the amount and any memo. A failed operation shows its error. Select a sent
+token to open it again, to share or reclaim it.
